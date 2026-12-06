@@ -1,127 +1,139 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#087eae">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amir iOS</title>
+
 <style>
-:root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:#08334a;
-background:linear-gradient(180deg,#087eae 0%,#10a6c7 42%,#d8f5ff 100%);position:relative;overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;left:-10%;width:120%;height:190px;border-radius:50%;pointer-events:none}
-body:before{top:34%;background:#8be0eb55;transform:rotate(-5deg)}
-body:after{top:42%;background:#e9fbff55;transform:rotate(4deg)}
-main{position:relative;z-index:1;width:min(560px,92%);margin:0 auto;padding:48px 0 36px}
-h1{text-align:center;color:white;font-size:38px;margin:0 0 30px;text-shadow:0 2px 10px #064d6d55}
-.panel{background:#ffffffed;border:1px solid #d5f2fb;border-radius:20px;padding:22px;margin:15px 0;box-shadow:0 12px 35px #064b6625}
-.version{text-align:center;font-size:25px;font-weight:bold;color:#087eae;margin:8px 0 4px;overflow-wrap:anywhere}
-.small{text-align:center;color:#5a7887;font-size:13px;margin:4px 0 14px}
-button,.download{width:100%;border:0;border-radius:13px;padding:14px 16px;font: bold 16px Tahoma,Arial,sans-serif;cursor:pointer;text-decoration:none;display:block;text-align:center}
-.primary,.download{background:linear-gradient(110deg,#087eae,#13a9c8);color:white}
-.secondary{background:#e4f6fc;color:#08739d}
-input{width:100%;padding:13px;border:1px solid #c4e5f0;border-radius:11px;font:14px Tahoma,Arial,sans-serif;margin:7px 0 12px;background:#fff}
-label{display:block;font-size:13px;color:#31586a;margin-top:8px}
-#admin{display:none}
-#message{min-height:24px;text-align:center;color:#17617e;font-size:13px;margin-top:10px}
-.note{text-align:center;color:#e8fbff;font-size:12px;margin-top:22px}
-.hidden{display:none!important}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Tahoma,Arial;
+ background:
+ linear-gradient(#006d91aa,#00a4c488),
+ url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=85")
+ center/cover fixed;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+.container{
+ width:100%;
+ max-width:430px;
+ text-align:center;
+}
+h1{
+ color:white;
+ font-size:38px;
+ text-shadow:0 3px 10px #003b55;
+ margin-bottom:35px;
+}
+.card{
+ background:#ffffffed;
+ border-radius:20px;
+ padding:25px;
+ margin-bottom:18px;
+ box-shadow:0 10px 30px #003d5533;
+}
+.title{color:#087fae;font-size:15px}
+.version{
+ font-size:27px;
+ font-weight:bold;
+ color:#087fae;
+ margin:12px 0;
+}
+button,a{
+ display:block;
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:12px;
+ background:#0789ba;
+ color:white;
+ text-decoration:none;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:12px;
+}
+.download{background:#087fae}
+.admin{background:#174b68}
+.status{
+ font-size:13px;
+ color:#66808e;
+ margin-top:12px;
+}
 </style>
 </head>
+
 <body>
-<main>
-  <h1>Amir iOS</h1>
-  <section class="panel">
-    <div class="small">آخرین نسخه منتشرشده</div>
-    <div class="version" id="version">در حال دریافت...</div>
-    <div class="small" id="releaseNote"></div>
-    <a class="download" id="download" href="#" rel="noopener">دانلود فایل مود</a>
-  </section>
+<div class="container">
 
-  <section class="panel">
-    <button class="secondary" id="showAdmin">ورود مدیریت</button>
-    <div id="admin">
-      <label for="password">رمز مدیریت</label>
-      <input id="password" type="password" autocomplete="current-password" placeholder="رمز مدیریت">
-      <label for="newVersion">شماره نسخه</label>
-      <input id="newVersion" type="text" placeholder="مثلاً Amir iOS 2">
-      <label for="modFile">فایل مود MCADDON</label>
-      <input id="modFile" type="file" accept=".mcaddon,application/octet-stream">
-      <button class="primary" id="publish">انتشار نسخه جدید</button>
-      <button class="secondary" id="logout" style="margin-top:9px">بستن مدیریت</button>
-    </div>
-    <div id="message" role="status"></div>
-  </section>
-  <div class="note">Amir iOS · صفحه دریافت نسخه‌ها</div>
-</main>
+<h1>Amir iOS</h1>
+
+<div class="card">
+ <div class="title">آخرین شماره نسخه</div>
+ <div class="version" id="version">در حال دریافت...</div>
+
+ <a class="download"
+ href="https://github.com/amirmohamd3899-lgtm/amirbat/releases/latest/download/Amir-iOS.mcaddon">
+ دانلود فایل مود
+ </a>
+
+ <div class="status" id="status"></div>
+</div>
+
+<div class="card">
+ <div class="title">مدیریت انتشار</div>
+
+ <a class="admin"
+ href="https://github.com/amirmohamd3899-lgtm/amirbat/releases/new"
+ target="_blank" rel="noopener">
+ افزودن نسخه جدید
+ </a>
+
+ <a class="admin"
+ href="https://github.com/amirmohamd3899-lgtm/amirbat/releases"
+ target="_blank" rel="noopener">
+ مدیریت نسخه‌ها
+ </a>
+</div>
+
+</div>
+
 <script>
-/*
-  پس از نصب Worker، آدرس آن را در API_BASE قرار بده.
-  نمونه: https://amir-ios-api.YOUR-NAME.workers.dev
-*/
-const API_BASE = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+async function loadVersion(){
+ try{
+  const response = await fetch(
+   "https://api.github.com/repos/amirmohamd3899-lgtm/amirbat/releases/latest",
+   {cache:"no-store"}
+  );
 
-const $ = id => document.getElementById(id);
-function message(text){ $("message").textContent = text; }
+  if(!response.ok) throw new Error();
 
-async function loadLatest(){
-  try{
-    const r = await fetch(API_BASE + "/status", {cache:"no-store"});
-    if(!r.ok) throw new Error("status");
-    const data = await r.json();
-    $("version").textContent = data.version || "هنوز نسخه‌ای منتشر نشده";
-    $("releaseNote").textContent = data.note || "";
-    if(data.download_url){
-      $("download").href = data.download_url;
-      $("download").classList.remove("hidden");
-    }else{
-      $("download").removeAttribute("href");
-      $("download").classList.add("hidden");
-    }
-  }catch(e){
-    $("version").textContent = "اتصال به سرویس برقرار نشد";
-    $("releaseNote").textContent = "آدرس API را در فایل index.html تنظیم کنید.";
-    $("download").classList.add("hidden");
-  }
+  const data = await response.json();
+
+  document.getElementById("version").textContent =
+   data.name || data.tag_name || "نسخه منتشرشده";
+
+  document.getElementById("status").textContent =
+   "آخرین نسخه از GitHub دریافت شد.";
+
+ }catch(error){
+  document.getElementById("version").textContent =
+   "نسخه‌ای منتشر نشده";
+
+  document.getElementById("status").textContent =
+   "برای نمایش نسخه، یک Release منتشر کن.";
+ }
 }
-$("showAdmin").addEventListener("click",()=>{
-  $("admin").style.display = "block";
-  $("showAdmin").classList.add("hidden");
-  message("");
-});
-$("logout").addEventListener("click",()=>{
-  $("admin").style.display = "none";
-  $("showAdmin").classList.remove("hidden");
-  $("password").value = "";
-  $("modFile").value = "";
-  message("");
-});
-$("publish").addEventListener("click", async()=>{
-  const password = $("password").value;
-  const version = $("newVersion").value.trim();
-  const file = $("modFile").files[0];
-  if(!password || !version || !file){message("رمز، شماره نسخه و فایل مود را وارد کن.");return;}
-  if(!file.name.toLowerCase().endsWith(".mcaddon")){message("فقط فایل با پسوند mcaddon پذیرفته می‌شود.");return;}
-  const button = $("publish");
-  button.disabled = true; button.textContent = "در حال انتشار...";
-  message("لطفاً صبر کن؛ فایل در GitHub بارگذاری می‌شود.");
-  try{
-    const form = new FormData();
-    form.append("password",password);
-    form.append("version",version);
-    form.append("file",file,"Amir-iOS.mcaddon");
-    const r = await fetch(API_BASE + "/publish",{method:"POST",body:form});
-    const data = await r.json().catch(()=>({}));
-    if(!r.ok) throw new Error(data.error || "انتشار انجام نشد.");
-    message("نسخه جدید با موفقیت منتشر شد.");
-    $("password").value = "";
-    $("modFile").value = "";
-    await loadLatest();
-  }catch(e){message(e.message || "خطا در ارتباط با سرویس.");}
-  finally{button.disabled=false;button.textContent="انتشار نسخه جدید";}
-});
-loadLatest();
+
+loadVersion();
 </script>
+
 </body>
 </html>
